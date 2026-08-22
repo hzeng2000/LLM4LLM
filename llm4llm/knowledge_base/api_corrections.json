@@ -1,0 +1,192 @@
+{
+    "_comment": "API corrections for common LLM-generated errors. Format: {sources: [...], target: '...'}",
+    "_version": "1.0",
+    "_triton_version": "3.5.0",
+    "_cuda_version": "12.8",
+    "tilelang_corrections": [
+        {
+            "sources": [
+                "T.Ranged"
+            ],
+            "target": "tilelang.language.Range"
+        },
+        {
+            "sources": [
+                "tilelang.language.Ranged"
+            ],
+            "target": "tilelang.language.Range"
+        }
+    ],
+    "triton_corrections": [
+        {
+            "sources": [
+                "tl.language.tanh",
+                "triton.language.tanh",
+                "tl.tanh",
+                "tl.math.tanh"
+            ],
+            "target": "libdevice.tanh"
+        },
+        {
+            "sources": [
+                "tl.math.max",
+                "triton.language.math.max"
+            ],
+            "target": "tl.maximum"
+        },
+        {
+            "sources": [
+                "tl.math.min",
+                "triton.language.math.min"
+            ],
+            "target": "tl.minimum"
+        },
+        {
+            "_comment": "Common typo: duplicated 'imum' suffix",
+            "sources": [
+                "tl.maximumimum",
+                "triton.language.maximumimum"
+            ],
+            "target": "tl.maximum"
+        },
+        {
+            "_comment": "Common typo: duplicated 'imum' suffix",
+            "sources": [
+                "tl.minimumimum",
+                "triton.language.minimumimum"
+            ],
+            "target": "tl.minimum"
+        },
+        {
+            "sources": [
+                "tl.language.exp",
+                "triton.language.exp"
+            ],
+            "target": "tl.math.exp"
+        },
+        {
+            "sources": [
+                "tl.language.log",
+                "triton.language.log"
+            ],
+            "target": "tl.math.log"
+        },
+        {
+            "sources": [
+                "tl.language.sqrt",
+                "triton.language.sqrt"
+            ],
+            "target": "tl.math.sqrt"
+        },
+        {
+            "sources": [
+                "tl.language.rsqrt",
+                "triton.language.rsqrt"
+            ],
+            "target": "tl.math.rsqrt"
+        },
+        {
+            "sources": [
+                "tl.language.sin",
+                "triton.language.sin"
+            ],
+            "target": "tl.math.sin"
+        },
+        {
+            "sources": [
+                "tl.language.cos",
+                "triton.language.cos"
+            ],
+            "target": "tl.math.cos"
+        },
+        {
+            "sources": [
+                "tl.language.exp2",
+                "triton.language.exp2"
+            ],
+            "target": "tl.math.exp2"
+        },
+        {
+            "sources": [
+                "tl.language.log2",
+                "triton.language.log2"
+            ],
+            "target": "tl.math.log2"
+        },
+        {
+            "sources": [
+                "tl.language.erf",
+                "tl.libdevice.erf",
+                "tl.extra.libdevice.erf"
+            ],
+            "target": "libdevice.erf"
+        },
+        {
+            "sources": [
+                "tl.language.pow",
+                "tl.libdevice.pow",
+                "tl.extra.libdevice.pow"
+            ],
+            "target": "libdevice.pow"
+        },
+        {
+            "sources": [
+                "tl.libdevice.rsqrt",
+                "tl.extra.libdevice.rsqrt"
+            ],
+            "target": "libdevice.rsqrt"
+        },
+        {
+            "_comment": "sigmoid is in triton.language.standard, not triton.language.math",
+            "sources": [
+                "tl.math.sigmoid",
+                "triton.language.math.sigmoid"
+            ],
+            "target": "tl.sigmoid"
+        },
+        {
+            "_comment": "softmax is in triton.language.standard, not triton.language.math",
+            "sources": [
+                "tl.math.softmax",
+                "triton.language.math.softmax"
+            ],
+            "target": "tl.softmax"
+        },
+        {
+            "_comment": "Deprecated tl.extra.cuda.libdevice pattern - use libdevice directly with proper import",
+            "sources": [
+                "tl.extra.cuda.libdevice."
+            ],
+            "target": "libdevice."
+        }
+    ],
+    "cuda_corrections": [
+        {
+            "sources": [
+                "input.data<float>()",
+                "input.data<scalar_t>()"
+            ],
+            "target": "input.data_ptr<float>()"
+        },
+        {
+            "sources": [
+                ".data<"
+            ],
+            "target": ".data_ptr<"
+        }
+    ],
+    "pattern_corrections": [
+        {
+            "_comment": "Method-style calls on tensors (x.tanh()) -> function calls",
+            "pattern": "\\.tanh\\(\\)",
+            "is_regex": true,
+            "target_fn": "wrap_with_tl_math_tanh"
+        },
+        {
+            "_comment": "Method-style calls on tensors (x.exp()) -> function calls",
+            "pattern": "\\.exp\\(\\)",
+            "is_regex": true,
+            "target_fn": "wrap_with_tl_math_exp"
+        }
+    ]
+}

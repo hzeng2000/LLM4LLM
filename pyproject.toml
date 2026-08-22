@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm4llm"
+version = "0.1.0"
+description = "Deployment-aware closed-loop agentic optimization for LLM inference kernels"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Hui Zeng"},
+    {name = "Pengfei Yang"},
+    {name = "Yanxin Chen"},
+    {name = "Fusong Ju"},
+    {name = "Xinran Wei"},
+]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.0",
+    "transformers>=4.40",
+    "accelerate",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "isort",
+    "mypy",
+]
+
+# Kernel translation and optimization
+kernel = [
+    "triton>=3.0",
+    "langchain>=0.2",
+    "langchain-openai",
+    "langgraph",
+]
+
+# Full inference stack (may have conflicts)
+full = [
+    "vllm>=0.12",
+]
+
+
+[project.urls]
+"Homepage" = "https://github.com/hzeng2000/LLM4LLM"
+"Issues" = "https://github.com/hzeng2000/LLM4LLM/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["llm4llm*"]
+
+[tool.setuptools.package-data]
+llm4llm = [
+    "py.typed",
+    "prompts/*.toml",
+    "prompt_sources/*.txt",
+    "knowledge_base/*.json",
+    "knowledge_base/*.md",
+    "knowledge_base/triton_kernels/*.py",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
